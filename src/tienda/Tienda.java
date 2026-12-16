@@ -36,7 +36,10 @@ public class Tienda extends JFrame implements ActionListener {
 	}
 
 	public static String nombreTienda = "Tienda de Cafeteras";
-	public static double porcentajeDescuento = 10.0;
+	public static double porcentaje1 = 7.5;  
+	public static double porcentaje2 = 10.0; 
+	public static double porcentaje3 = 12.5;
+	public static double porcentaje4 = 15.0;
 	public static int cantidadMinimaObsequio = 2;
 	public static String obsequio = "Taza termica de regalo";
 	public static ArrayList<Cafetera> cafeteras = new ArrayList<Cafetera>();
@@ -234,7 +237,6 @@ public class Tienda extends JFrame implements ActionListener {
 		contentPane.add(panel_1_1_1);
 	}
 
-	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == itemSalir) {
 			System.exit(0);

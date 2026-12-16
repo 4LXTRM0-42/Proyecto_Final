@@ -4,6 +4,9 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -73,6 +76,23 @@ public class Vender extends JFrame {
 		panelPrincipal.add(scrollPane);
 
 		getContentPane().add(panelPrincipal);
+		
+		txtCodigo.addKeyListener(new KeyAdapter() {
+            public void keyTyped(KeyEvent e) {
+                char c = e.getKeyChar();
+                if (!Character.isDigit(c)) {
+                    e.consume();
+                }
+            }
+        });
+		 txtCantidad.addKeyListener(new KeyAdapter() {
+	            public void keyTyped(KeyEvent e) {
+	                char c = e.getKeyChar();
+	                if (!Character.isDigit(c)) {
+	                    e.consume();
+	                }
+	            }
+	        });
 
 		btnVender.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -114,11 +134,21 @@ public class Vender extends JFrame {
 			}
 
 			double importeCompra = c.precio * cantidad;
-			double descuento = 0;
-			if (cantidad >= 2) {
-				descuento = importeCompra * (Tienda.porcentajeDescuento / 100.0);
+			double porcentaje = 0;
+
+			if (cantidad >= 1 && cantidad <= 5) {
+				porcentaje = Tienda.porcentaje1;
+			} else if (cantidad >= 6 && cantidad <= 10) {
+				porcentaje = Tienda.porcentaje2;
+			} else if (cantidad >= 11 && cantidad <= 15) {
+				porcentaje = Tienda.porcentaje3;
+			} else {
+				porcentaje = Tienda.porcentaje4;
 			}
+
+			double descuento = importeCompra * (porcentaje / 100.0);
 			double importePagar = importeCompra - descuento;
+
 			String regalo = (cantidad >= Tienda.cantidadMinimaObsequio) ? Tienda.obsequio : "Ninguno";
 
 			c.stock -= cantidad;
@@ -130,7 +160,7 @@ public class Vender extends JFrame {
 			boleta += "Precio Unitario : S/ " + String.format("%.2f", c.precio) + "\n";
 			boleta += "Cantidad        : " + cantidad + "\n";
 			boleta += "Importe Compra  : S/ " + String.format("%.2f", importeCompra) + "\n";
-			boleta += "Descuento       : S/ " + String.format("%.2f", descuento) + "\n";
+			boleta += "Descuento (" + porcentaje + "%): S/ " + String.format("%.2f", descuento) + "\n";
 			boleta += "Importe a Pagar : S/ " + String.format("%.2f", importePagar) + "\n";
 			boleta += "Obsequio        : " + regalo + "\n";
 			boleta += "Stock Restante  : " + c.stock + "\n";

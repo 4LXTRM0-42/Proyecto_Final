@@ -3,6 +3,9 @@ package tienda;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -63,7 +66,15 @@ public class EliminarCafetera extends JFrame {
 		panel.add(btnCerrar);
 
 		getContentPane().add(panel);
-
+		
+		txtCodigo.addKeyListener(new KeyAdapter() {
+            public void keyTyped(KeyEvent e) {
+                char c = e.getKeyChar();
+                if (!Character.isDigit(c)) {
+                    e.consume();
+                }
+            }
+        });
 		btnBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				Tienda.Cafetera c = Tienda.buscarPorCodigo(txtCodigo.getText());
@@ -75,21 +86,18 @@ public class EliminarCafetera extends JFrame {
 				}
 			}
 		});
-
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				eliminar();
 			}
 		});
-
 		btnCerrar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();
 			}
 		});
 	}
-
-	private void eliminar() {
+		private void eliminar() {
 		String codigo = txtCodigo.getText().trim();
 		Tienda.Cafetera c = Tienda.buscarPorCodigo(codigo);
 		if (c == null) {
