@@ -82,14 +82,6 @@ public class ModificarCafetera extends JFrame {
 
 		getContentPane().add(panel);
 		
-		txtCodigo.addKeyListener(new KeyAdapter() {
-            public void keyTyped(KeyEvent e) {
-                char c = e.getKeyChar();
-                if (!Character.isDigit(c)) {
-                    e.consume();
-                }
-            }
-        });
 		txtModelo.addKeyListener(new KeyAdapter() {
             public void keyTyped(KeyEvent e) {
                 char c = e.getKeyChar();

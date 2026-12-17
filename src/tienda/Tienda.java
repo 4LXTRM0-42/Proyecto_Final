@@ -103,6 +103,8 @@ public class Tienda extends JFrame implements ActionListener {
 	}
 
 	public Tienda() {
+		
+		setResizable(false);
 		setTitle(nombreTienda);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 620, 400);

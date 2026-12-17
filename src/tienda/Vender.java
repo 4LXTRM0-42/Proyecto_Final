@@ -77,14 +77,6 @@ public class Vender extends JFrame {
 
 		getContentPane().add(panelPrincipal);
 		
-		txtCodigo.addKeyListener(new KeyAdapter() {
-            public void keyTyped(KeyEvent e) {
-                char c = e.getKeyChar();
-                if (!Character.isDigit(c)) {
-                    e.consume();
-                }
-            }
-        });
 		 txtCantidad.addKeyListener(new KeyAdapter() {
 	            public void keyTyped(KeyEvent e) {
 	                char c = e.getKeyChar();

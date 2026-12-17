@@ -72,16 +72,7 @@ public class RegistrarCafetera extends JFrame {
 		panel.add(btnCerrar);
 
 		getContentPane().add(panel);
-		
-		txtCodigo.addKeyListener(new KeyAdapter() {
-            public void keyTyped(KeyEvent e) {
-                char c = e.getKeyChar();
-                if (!Character.isDigit(c)) {
-                    e.consume();
-                }
-            }
-        });
-		
+	
 		txtModelo.addKeyListener(new KeyAdapter() {
             public void keyTyped(KeyEvent e) {
                 char c = e.getKeyChar();
