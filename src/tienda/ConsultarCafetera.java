@@ -78,6 +78,14 @@ public class ConsultarCafetera extends JFrame {
 
 		getContentPane().add(panel);
 		
+		txtCodigo.addKeyListener(new KeyAdapter() {
+            public void keyTyped(KeyEvent e) {
+                char c = e.getKeyChar();
+                if (!Character.isLetterOrDigit(c) && c != ' ') {
+                    e.consume();
+                }
+            }
+        });
 		btnBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				buscar();

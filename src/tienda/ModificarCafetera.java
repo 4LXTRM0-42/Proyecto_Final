@@ -82,7 +82,7 @@ public class ModificarCafetera extends JFrame {
 
 		getContentPane().add(panel);
 		
-		txtModelo.addKeyListener(new KeyAdapter() {
+		txtCodigo.addKeyListener(new KeyAdapter() {
             public void keyTyped(KeyEvent e) {
                 char c = e.getKeyChar();
                 if (!Character.isLetterOrDigit(c) && c != ' ') {
